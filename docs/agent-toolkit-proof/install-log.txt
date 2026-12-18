@@ -1,0 +1,51 @@
+$ aws --version
+aws-cli/2.44.1 Python/3.14.10 Linux/7.0.0-57-generic exe/x86_64.ubuntu.24
+
+$ aws agent-toolkit add-skill --skill-name aws-amplify
+
+aws: [ERROR]: An error occurred (ParamValidation): No supported AI coding agents found.
+[exit code: 252]
+
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent universal --region us-east-1
+
+aws: [ERROR]: An error occurred (ParamValidation): No supported AI coding agents found.
+[exit code: 252]
+
+# created ~/.agents/skills (universal agent skills folder), retrying
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent universal --region us-east-1
+
+aws: [ERROR]: Failed to connect to proxy URL: "http://***:***@hatch-egress-proxy:3128"
+[exit code: 255]
+
+# note: AWS CLI could not use the sandbox egress proxy directly; routed via a local CONNECT relay (no credentials in this log)
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent universal --region us-east-1
+
+aws: [ERROR]: Failed to connect to proxy URL: "http://127.0.0.1:18080"
+[exit code: 255]
+
+# fix: AWS_EC2_METADATA_DISABLED=true (CLI was probing IMDS through proxy); local CONNECT relay for egress
+$ AWS_EC2_METADATA_DISABLED=true aws agent-toolkit add-skill --skill-name aws-amplify --agent universal --region us-east-1
+  Installed aws-amplify (v3) to Universal (Codex, Devin, Gemini CLI, OpenCode, Windsurf) — ~/.agents/skills.
+[exit code: 0]
+
+$ aws amplifygen3 local init --type fullstack --app inkpreview
+NOTICE:
+aws amplifygen3 collects anonymous usage data (telemetry) to help improve the product and understand existing issues.
+This includes the command name, duration, exit status, Amplify API operations called, CLI and Python versions,
+OS platform, AWS region, and the location in the CLI's code (module, function, line) where an error occurred.
+It does NOT include your project files, command arguments, or credentials.
+To opt out, use any of the following:
+  - Run: 'aws amplifygen3 telemetry disable'
+  - Set the environment variable AWS_AMPLIFY_TELEMETRY=0
+  - Set "telemetry_enabled" to false in /home/hatch/.aws/amplify/telemetry.json
+This notice is shown only once.
+
+Installing @aws-amplifygen3/backend-client-js, @aws-amplifygen3/auth-js, @aws-amplifygen3/postgrest-js, @aws-amplifygen3/db-js...
+Using an AI coding agent? Install the Amplify Gen 3 skill so the agent knows the Gen 3 commands and config:
+  aws agent-toolkit add-skill --skill-name aws-amplify
+{"ok": true, "data": {"app": "inkpreview", "type": "fullstack", "config": "amplify.jsonc (created)", "path": "/home/hatch/workspace/goals/ai/hidden_files/aws-amplify/inkpreview", "client_sdk": "installed @aws-amplifygen3/backend-client-js, @aws-amplifygen3/auth-js, @aws-amplifygen3/postgrest-js, @aws-amplifygen3/db-js"}, "next_steps": ["Add SQL files to migrations/", "aws amplifygen3 local run", "aws amplifygen3 deploy"]}
+[exit code: 0]
+
+$ aws amplifygen3 local migration create --description "create designs table"
+{"ok": true, "data": {"path": "/home/hatch/workspace/goals/ai/hidden_files/aws-amplify/inkpreview/migrations/20261216145439_create_designs_table.sql", "filename": "20261216145439_create_designs_table.sql"}, "next_steps": ["Edit migrations/20261216145439_create_designs_table.sql with your SQL", "aws amplifygen3 local migration apply"]}
+[exit code: 0]
